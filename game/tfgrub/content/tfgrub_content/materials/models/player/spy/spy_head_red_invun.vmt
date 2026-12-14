@@ -15,7 +15,7 @@
 	"$selfIllumFresnel" "1"
 	"$selfIllumFresnelMinMaxExp" "[0 18 13]" // 0.0 1.0 1.0 is the default
 
-	"$invulnlevel" "1"
+	"$invulnlevel" "0"
 	"$invulnexponent" "1"
 	"$invulnfmax" "18"
 	"$invulnscale" "0"
