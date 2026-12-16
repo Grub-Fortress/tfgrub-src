@@ -2464,7 +2464,7 @@ bool KeyValues::LoadFromBuffer( char const *resourceName, CUtlBuffer &buf, IBase
 
 			if ( !s || *s == 0 )
 			{
-				g_KeyValuesErrorStack.ReportError("#base_staging is NULL " );
+				g_KeyValuesErrorStack.ReportError( this, "#base_staging is NULL " );
 			}
 			else
 			{
