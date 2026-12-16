@@ -539,6 +539,10 @@ void CHudBaseDeathNotice::FireGameEvent( IGameEvent *event )
 				{
 					Q_strncpy( m_DeathNotices[ iMsg ].szIcon, "d_resurfacer", ARRAYSIZE( m_DeathNotices[ iMsg ].szIcon ) );
 				}
+				else if ( FStrEq( mapname, "koth_trainsawlaser" ) )
+				{
+					Q_strncpy( m_DeathNotices[ iMsg ].szIcon, "d_trainsawlaser", ARRAYSIZE( m_DeathNotices[ iMsg ].szIcon ) );
+				}
 				else
 #endif // TF_CLIENT_DLL
 				{
@@ -790,7 +794,7 @@ void CHudBaseDeathNotice::FireGameEvent( IGameEvent *event )
 
 	if ( !bSpecialScore && !bTeamLeaderKilled )
 	{
-		if ( !m_DeathNotices[iMsg].iconDeath && m_DeathNotices[iMsg].szIcon )
+		if ( !m_DeathNotices[iMsg].iconDeath && m_DeathNotices[iMsg].szIcon[0] )
 		{
 			// Try and find the death identifier in the icon list
 			// On consoles, we flip usage of the inverted icon to make it more visible

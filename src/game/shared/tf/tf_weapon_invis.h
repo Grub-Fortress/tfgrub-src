@@ -47,7 +47,7 @@ public:
 	virtual bool	Deploy( void );
 
 	virtual void	HideThink( void );
-			void	CheckHideTime();
+	void			CheckHideTime();
 	virtual bool	Holster( CBaseCombatWeapon *pSwitchingTo );
 
 	virtual int		GetWeaponID( void ) const						{ return TF_WEAPON_INVIS; }
@@ -86,7 +86,6 @@ public:
 
 private:
 	float			m_flHideTime;
-
 	CTFWeaponInvis( const CTFWeaponInvis & ) {}
 };
 

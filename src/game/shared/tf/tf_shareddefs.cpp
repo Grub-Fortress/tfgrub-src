@@ -971,6 +971,7 @@ const char *g_szSpecialDamageNames[] =
 	"TF_DMG_CUSTOM_KRAMPUS_MELEE",
 	"TF_DMG_CUSTOM_KRAMPUS_RANGED",
 	"TF_DMG_CUSTOM_TAUNTATK_TRICKSHOT",
+	"TF_DMG_CUSTOM_NUTCRACKER",
 };
 COMPILE_TIME_ASSERT( ARRAYSIZE( g_szSpecialDamageNames ) == TF_DMG_CUSTOM_END );
 
@@ -1795,7 +1796,7 @@ wpntranslation_class_weapons_t pszWpnEntTranslationList[] =
 			"",			// TF_CLASS_MEDIC,
 			"",			// TF_CLASS_HEAVYWEAPONS
 			"",			// TF_CLASS_PYRO,
-			""			// TF_CLASS_SPY,
+			"",			// TF_CLASS_SPY,
 			"",			// TF_CLASS_ENGINEER,		
 		}
 	},

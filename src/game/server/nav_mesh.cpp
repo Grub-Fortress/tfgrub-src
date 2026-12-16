@@ -455,6 +455,16 @@ void CNavMesh::AllocateGrid( float minX, float maxX, float minY, float maxY )
 {
 	m_grid.RemoveAll();
 
+	if ( !IsFinite( minX ) || !IsFinite( maxX ) || !IsFinite( minY ) || !IsFinite( maxY ) )
+	{
+		minX = maxX = minY = maxY = 0.0f;
+	}
+
+	minX = clamp( minX, MIN_COORD_FLOAT, MAX_COORD_FLOAT );
+	maxX = clamp( maxX, minX, MAX_COORD_FLOAT );
+	minY = clamp( minY, MIN_COORD_FLOAT, MAX_COORD_FLOAT );
+	maxY = clamp( maxY, minY, MAX_COORD_FLOAT );
+
 	m_minX = minX;
 	m_minY = minY;
 
@@ -486,7 +496,11 @@ void CNavMesh::AddNavArea( CNavArea *area )
 	{
 		for( int x = loX; x <= hiX; ++x )
 		{
-			m_grid[ x + y*m_gridSizeX ].AddToTail( const_cast<CNavArea *>( area ) );
+			int iGrid = x + y*m_gridSizeX;
+			if ( !m_grid.IsValidIndex( iGrid ) )
+				continue;
+
+			m_grid[ iGrid ].AddToTail( const_cast<CNavArea *>( area ) );
 		}
 	}
 
@@ -533,7 +547,11 @@ void CNavMesh::RemoveNavArea( CNavArea *area )
 	{
 		for( int x = loX; x <= hiX; ++x )
 		{
-			m_grid[ x + y*m_gridSizeX ].FindAndRemove( area );
+			int iGrid = x + y*m_gridSizeX;
+			if ( !m_grid.IsValidIndex( iGrid ) )
+				continue;
+
+			m_grid[ iGrid ].FindAndRemove( area );
 		}
 	}
 
@@ -808,7 +826,7 @@ CNavArea *CNavMesh::GetNavArea( CBaseEntity *pEntity, int nFlags, float flBeneat
 	}
 
 	// Check LOS if necessary
-	if ( use && ( nFlags && GETNAVAREA_CHECK_LOS ) && ( useZ < testPos.z - flStepHeight ) )
+	if ( use && ( nFlags & GETNAVAREA_CHECK_LOS ) && ( useZ < testPos.z - flStepHeight ) )
 	{
 		// trace directly down to see if it's below us and unobstructed
 		trace_t result;

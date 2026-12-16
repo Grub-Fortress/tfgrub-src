@@ -374,6 +374,8 @@ int studiohdr_t::GetSharedPoseParameter( int iSequence, int iLocalPose ) const
 {
 	if (numincludemodels == 0)
 	{
+		if ( iLocalPose < -1 || iLocalPose >= numlocalposeparameters )
+			return -1;
 		return iLocalPose;
 	}
 
@@ -530,7 +532,7 @@ void studiohdr_t::SetAttachmentBone( int iAttachment, int iBone )
 // Purpose:
 //-----------------------------------------------------------------------------
 
-char *studiohdr_t::pszNodeName( int iNode )
+const char *studiohdr_t::pszNodeName( int iNode )
 {
 	if (numincludemodels == 0)
 	{
@@ -695,6 +697,8 @@ int	studiohdr_t::RemapSeqBone( int iSequence, int iLocalBone ) const
 	if (pVModel)
 	{
 		const virtualgroup_t *pSeqGroup = pVModel->pSeqGroup( iSequence );
+		if ( iLocalBone < 0 || iLocalBone >= pSeqGroup->masterBone.Count() )
+			return -1;
 		return pSeqGroup->masterBone[iLocalBone];
 	}
 	return iLocalBone;
@@ -707,6 +711,8 @@ int	studiohdr_t::RemapAnimBone( int iAnim, int iLocalBone ) const
 	if (pVModel)
 	{
 		const virtualgroup_t *pAnimGroup = pVModel->pAnimGroup( iAnim );
+		if ( iLocalBone < 0 || iLocalBone >= pAnimGroup->masterBone.Count() )
+			return -1;
 		return pAnimGroup->masterBone[iLocalBone];
 	}
 	return iLocalBone;
@@ -1042,6 +1048,8 @@ int CStudioHdr::GetSharedPoseParameter( int iSequence, int iLocalPose ) const
 {
 	if (m_pVModel == NULL)
 	{
+		if ( iLocalPose < -1 || iLocalPose >= m_pStudioHdr->numlocalposeparameters )
+			return -1;
 		return iLocalPose;
 	}
 
@@ -1189,7 +1197,7 @@ void CStudioHdr::SetAttachmentBone( int iAttachment, int iBone )
 // Purpose:
 //-----------------------------------------------------------------------------
 
-char *CStudioHdr::pszNodeName( int iNode )
+const char *CStudioHdr::pszNodeName( int iNode )
 {
 	if (m_pVModel == NULL)
 	{
@@ -1380,6 +1388,8 @@ int	CStudioHdr::RemapSeqBone( int iSequence, int iLocalBone ) const
 	if (m_pVModel)
 	{
 		const virtualgroup_t *pSeqGroup = m_pVModel->pSeqGroup( iSequence );
+		if ( iLocalBone < 0 || iLocalBone >= pSeqGroup->masterBone.Count() )
+			return -1;
 		return pSeqGroup->masterBone[iLocalBone];
 	}
 	return iLocalBone;
@@ -1391,6 +1401,8 @@ int	CStudioHdr::RemapAnimBone( int iAnim, int iLocalBone ) const
 	if (m_pVModel)
 	{
 		const virtualgroup_t *pAnimGroup = m_pVModel->pAnimGroup( iAnim );
+		if ( iLocalBone < 0 || iLocalBone >= pAnimGroup->masterBone.Count() )
+			return -1;
 		return pAnimGroup->masterBone[iLocalBone];
 	}
 	return iLocalBone;

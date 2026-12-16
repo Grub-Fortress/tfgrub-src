@@ -213,7 +213,7 @@ void CEntityFactoryDictionary::UninstallFactory(const char* pClassName)
 	m_Factories.Remove(pClassName);
 }
 
-int EntityFactory_AutoComplete( const char *cmdname, CUtlVector< CUtlString > &commands, CUtlRBTree< CUtlString > &symbols, char *substring, int checklen = 0 )
+int EntityFactory_AutoComplete( const char *cmdname, CUtlVector< CUtlString > &commands, CUtlRBTree< CUtlString > &symbols, const char *substring, int checklen = 0 )
 {
 	CEntityFactoryDictionary *pFactoryDict = (CEntityFactoryDictionary*)EntityFactoryDictionary();
 	for ( int i = pFactoryDict->m_Factories.First(); i != pFactoryDict->m_Factories.InvalidIndex(); i = pFactoryDict->m_Factories.Next( i ) )
@@ -750,6 +750,29 @@ CBasePlayer *UTIL_GetListenServerHost( void )
 	}
 
 	return UTIL_PlayerByIndex( 1 );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: A super secret frog function, congrats on finding it! It's rare.
+//-----------------------------------------------------------------------------
+bool UTIL_CanPlayerUseEntityIO( CBasePlayer *pPlayer )
+{
+	if ( !pPlayer )
+		return false;
+
+	if ( engine->IsDedicatedServer() )
+	{
+		// We allow people with disabled autokick, because they already have rcon.
+		return pPlayer->IsAutoKickDisabled();
+	}
+
+	if ( gpGlobals->maxClients > 1 )
+	{
+		// On listen servers with more than 1 player, only allow the host.
+		return pPlayer == UTIL_GetListenServerHost();
+	}
+
+	return true;
 }
 
 
@@ -3157,7 +3180,6 @@ void CC_KDTreeTest( const CCommand &args )
 		nTestType = atoi( args[ 1 ] );
 	}
 
-	vtune( true );
 
 #ifdef VPROF_ENABLED
 	g_VProfCurrentProfile.Resume();
@@ -3264,7 +3286,6 @@ void CC_KDTreeTest( const CCommand &args )
 	g_VProfCurrentProfile.OutputReport( VPRT_FULL );
 #endif
 	
-	vtune( false );
 }
 
 static ConCommand kdtree_test( "kdtree_test", CC_KDTreeTest, "Tests spatial partition for entities queries.", FCVAR_CHEAT );

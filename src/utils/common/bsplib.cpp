@@ -28,6 +28,7 @@
 #include "vtf/vtf.h"
 #include "lzma/lzma.h"
 #include "tier1/lzmaDecoder.h"
+#include "vphysics_dll.h"
 
 #include "tier0/memdbgon.h"
 
@@ -1556,7 +1557,7 @@ END_BYTESWAP_DATADESC()
 static void SwapPhyscollideLump( byte *pDestBase, byte *pSrcBase, unsigned int &count )
 {
 	IPhysicsCollision *physcollision = NULL;
-	CSysModule *pPhysicsModule = g_pFullFileSystem->LoadModule( "vphysics.dll" );
+	CSysModule *pPhysicsModule = g_pFullFileSystem->LoadModule( VPhysicsDLLName() );
 	if ( pPhysicsModule )
 	{
 		CreateInterfaceFn physicsFactory = Sys_GetFactory( pPhysicsModule );
@@ -3152,7 +3153,7 @@ void SetKeyValue(entity_t *ent, const char *key, const char *value)
 	ep->value = copystring(value);
 }
 
-char 	*ValueForKey (entity_t *ent, char *key)
+const char 	*ValueForKey (entity_t *ent, const char *key)
 {
 	for (epair_t *ep=ent->epairs ; ep ; ep=ep->next)
 		if (!Q_stricmp (ep->key, key) )
@@ -3160,13 +3161,13 @@ char 	*ValueForKey (entity_t *ent, char *key)
 	return "";
 }
 
-vec_t	FloatForKey (entity_t *ent, char *key)
+vec_t	FloatForKey (entity_t *ent, const char *key)
 {
-	char *k = ValueForKey (ent, key);
+	const char *k = ValueForKey (ent, key);
 	return atof(k);
 }
 
-vec_t	FloatForKeyWithDefault (entity_t *ent, char *key, float default_value)
+vec_t	FloatForKeyWithDefault (entity_t *ent, const char *key, float default_value)
 {
 	for (epair_t *ep=ent->epairs ; ep ; ep=ep->next)
 		if (!Q_stricmp (ep->key, key) )
@@ -3176,24 +3177,24 @@ vec_t	FloatForKeyWithDefault (entity_t *ent, char *key, float default_value)
 
 
 
-int		IntForKey (entity_t *ent, char *key)
+int		IntForKey (entity_t *ent, const char *key)
 {
-	char *k = ValueForKey (ent, key);
+	const char *k = ValueForKey (ent, key);
 	return atol(k);
 }
 
-int		IntForKeyWithDefault(entity_t *ent, char *key, int nDefault )
+int		IntForKeyWithDefault(entity_t *ent, const char *key, int nDefault )
 {
-	char *k = ValueForKey (ent, key);
+	const char *k = ValueForKey (ent, key);
 	if ( !k[0] )
 		return nDefault;
 	return atol(k);
 }
 
-void 	GetVectorForKey (entity_t *ent, char *key, Vector& vec)
+void 	GetVectorForKey (entity_t *ent, const char *key, Vector& vec)
 {
 
-	char *k = ValueForKey (ent, key);
+	const char *k = ValueForKey (ent, key);
 // scanf into doubles, then assign, so it is vec_t size independent
 	double	v1, v2, v3;
 	v1 = v2 = v3 = 0;
@@ -3203,11 +3204,11 @@ void 	GetVectorForKey (entity_t *ent, char *key, Vector& vec)
 	vec[2] = v3;
 }
 
-void 	GetVector2DForKey (entity_t *ent, char *key, Vector2D& vec)
+void 	GetVector2DForKey (entity_t *ent, const char *key, Vector2D& vec)
 {
 	double	v1, v2;
 
-	char *k = ValueForKey (ent, key);
+	const char *k = ValueForKey (ent, key);
 // scanf into doubles, then assign, so it is vec_t size independent
 	v1 = v2 = 0;
 	sscanf (k, "%lf %lf", &v1, &v2);
@@ -3215,9 +3216,9 @@ void 	GetVector2DForKey (entity_t *ent, char *key, Vector2D& vec)
 	vec[1] = v2;
 }
 
-void 	GetAnglesForKey (entity_t *ent, char *key, QAngle& angle)
+void 	GetAnglesForKey (entity_t *ent, const char *key, QAngle& angle)
 {
-	char	*k;
+	const char	*k;
 	double	v1, v2, v3;
 
 	k = ValueForKey (ent, key);

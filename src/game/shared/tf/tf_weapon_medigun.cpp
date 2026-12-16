@@ -200,7 +200,7 @@ extern ConVar tf_max_health_boost;
 // Purpose: For HUD auto medic callers
 //-----------------------------------------------------------------------------
 #ifdef CLIENT_DLL
-ConVar hud_medicautocallers( "hud_medicautocallers", "0", FCVAR_ARCHIVE | FCVAR_ARCHIVE_XBOX );
+ConVar hud_medicautocallers( "hud_medicautocallers", "1", FCVAR_ARCHIVE | FCVAR_ARCHIVE_XBOX );
 ConVar hud_medicautocallersthreshold( "hud_medicautocallersthreshold", "75", FCVAR_ARCHIVE | FCVAR_ARCHIVE_XBOX );
 ConVar hud_medichealtargetmarker ( "hud_medichealtargetmarker", "1", FCVAR_ARCHIVE | FCVAR_ARCHIVE_XBOX );
 #endif
@@ -683,7 +683,7 @@ void CWeaponMedigun::MaintainTargetInSlot()
 		pOwner->EyeVectors( &vecAiming );
 
 		Vector vecEnd = vecSrc + vecAiming * GetTargetRange();
-		UTIL_TraceLine( vecSrc, vecEnd, (MASK_SHOT & ~CONTENTS_HITBOX), pOwner, COLLISION_GROUP_NONE, &tr );
+		UTIL_TraceLine( vecSrc, vecEnd, ( MASK_SHOT & ~CONTENTS_HITBOX ), pOwner, COLLISION_GROUP_NONE, &tr );
 
 		// Still visible?
 		if ( tr.m_pEnt == pTarget )
@@ -731,7 +731,7 @@ void CWeaponMedigun::FindNewTargetForSlot()
 	Vector vecEnd = vecSrc + vecAiming * GetTargetRange();
 	trace_t tr;
 	// for leniency, trace for hull instead of hitboxes first
-	UTIL_TraceLine( vecSrc, vecEnd, (MASK_SHOT & ~CONTENTS_HITBOX), pOwner, COLLISION_GROUP_NONE, &tr );
+	UTIL_TraceLine( vecSrc, vecEnd, ( MASK_SHOT & ~CONTENTS_HITBOX ), pOwner, COLLISION_GROUP_NONE, &tr );
 
 	if ( tr.fraction != 1.0 && tr.m_pEnt )
 	{

@@ -12,13 +12,12 @@
 #include "physdll.h"
 #include "lightmap.h"
 #include "tier1/strtools.h"
-#include "vmpi.h"
 #include "macro_texture.h"
-#include "vmpi_tools_shared.h"
 #include "leaf_ambient_lighting.h"
 #include "tools_minidump.h"
 #include "loadcmdline.h"
 #include "byteswap.h"
+#include "vphysics_dll.h"
 
 #define ALLOWDEBUGOPTIONS (0 || _DEBUG)
 
@@ -667,7 +666,7 @@ void MakePatchForFace (int fn, winding_t *w)
 entity_t *EntityForModel (int modnum)
 {
 	int		i;
-	char	*s;
+	const char	*s;
 	char	name[16];
 
 	sprintf (name, "*%i", modnum);
@@ -1306,7 +1305,7 @@ void WriteWorld (char *name, int iBump)
 	g_pFileSystem->Close( out );
 }
 
-void WriteRTEnv (char *name)
+void WriteRTEnv (const char *name)
 {
 	FileHandle_t out;
 
@@ -1757,19 +1756,6 @@ void RadWorld_Start()
 
 	if (luxeldensity < 1.0)
 	{
-		// Remember the old lightmap vectors.
-		float oldLightmapVecs[MAX_MAP_TEXINFO][2][4];
-		for (i = 0; i < texinfo.Count(); i++)
-		{
-			for( int j=0; j < 2; j++ )
-			{
-				for( int k=0; k < 3; k++ )
-				{
-					oldLightmapVecs[i][j][k] = texinfo[i].lightmapVecsLuxelsPerWorldUnits[j][k];
-				}
-			}
-		}
-
 		// rescale luxels to be no denser than "luxeldensity"
 		for (i = 0; i < texinfo.Count(); i++)
 		{
@@ -2107,7 +2093,7 @@ FileHandle_t pFileSamples[4][4];
 
 void LoadPhysicsDLL( void )
 {
-	PhysicsDLLPath( "VPHYSICS.DLL" );
+	PhysicsDLLPath( VPhysicsDLLName() );
 }
 
 
@@ -2729,6 +2715,10 @@ int ParseCommandLine( int argc, char **argv, bool *onlydetail )
 				return -1;
 			}
 		}
+		else if ( !Q_stricmp( argv[i], VPHYSICS_RUBIKON_PARAM ) )
+		{
+			// Handled by VPhysicsDLLName().
+		}
 
 #if ALLOWDEBUGOPTIONS
 		else if (!Q_stricmp(argv[i],"-scale"))
@@ -2860,6 +2850,7 @@ void PrintUsage( int argc, char **argv )
 		"  -extrapasses #  : Lets you scale how many extra passes you want your map to go through (default 4), differences above this value are minimal.\n"
 #endif
 		"  -low            : Run as an idle-priority process.\n"
+		"  -rubikon        : Use Rubikon for collision.\n"
 #ifdef MPI
 		"  -mpi            : Use VMPI to distribute computations.\n"
 #endif

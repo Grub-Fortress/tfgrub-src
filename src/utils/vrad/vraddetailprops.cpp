@@ -19,7 +19,6 @@
 #include "pacifier.h"
 #include "vraddetailprops.h"
 #include "mathlib/halton.h"
-#include "messbuf.h"
 #include "byteswap.h"
 
 bool LoadStudioModel( char const* pModelName, CUtlBuffer& buf );
@@ -524,7 +523,8 @@ private:
 	bool TestPointAgainstSkySurface( Vector const &pt, dface_t *pFace )
 	{
 		// Create sky face winding.
-		winding_t *pWinding = WindingFromFace( pFace, Vector( 0.0f, 0.0f, 0.0f ) );
+		Vector skyOrigin( 0.0f, 0.0f, 0.0f );
+		winding_t *pWinding = WindingFromFace( pFace, skyOrigin );
 
 		// Test point in winding. (Since it is at the node, it is in the plane.)
 		bool bRet = PointInWinding( pt, pWinding );
