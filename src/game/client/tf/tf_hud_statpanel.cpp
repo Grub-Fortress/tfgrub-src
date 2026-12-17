@@ -21,7 +21,7 @@
 #include <vgui/ISurface.h>
 #include "tf/c_tf_player.h"
 #include "tf/c_tf_team.h"
-#include "tf/tf_steamstats.h"
+//#include "tf/tf_steamstats.h"
 #include "filesystem.h"
 #include "dmxloader/dmxloader.h"
 #include "fmtstr.h"
@@ -937,7 +937,7 @@ void CTFStatPanel::ResetStats( void )
 	steamapicontext->SteamUserStats()->ResetAllStats( false );
 
 	// UploadStats will pull the players' class stats from CTFStatPanel and stomp the steam stats in memory.
-	g_TFSteamStats.UploadStats();
+//	g_TFSteamStats.UploadStats();
 }
 
 //-----------------------------------------------------------------------------
